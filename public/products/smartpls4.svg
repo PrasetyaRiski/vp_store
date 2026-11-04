@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <!-- Soft warm background ambient glow blobs matching original image -->
+    <radialGradient id="warmGlow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45" />
+      <stop offset="70%" stop-color="#fed7aa" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="warmGlow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fed7aa" stop-opacity="0.4" />
+      <stop offset="70%" stop-color="#ffedd5" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Filters for number 4 shadow effect -->
+    <filter id="shadow4" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="5" stdDeviation="1.5" flood-color="#854d0e" flood-opacity="0.85" />
+    </filter>
+
+    <filter id="blurFilter" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="30" />
+    </filter>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="800" height="500" fill="#ffffff" />
+
+  <!-- Warm blurred organic circles matching original artwork -->
+  <circle cx="360" cy="80" r="180" fill="url(#warmGlow1)" filter="url(#blurFilter)" />
+  <circle cx="140" cy="360" r="170" fill="url(#warmGlow2)" filter="url(#blurFilter)" />
+  <circle cx="380" cy="440" r="160" fill="url(#warmGlow1)" filter="url(#blurFilter)" />
+
+  <!-- 2. "Smart" Main Wordmark -->
+  <text 
+    x="45" 
+    y="230" 
+    font-family="Arial, 'Helvetica Neue', 'Segoe UI', sans-serif" 
+    font-size="145" 
+    font-weight="800" 
+    fill="#0066f5" 
+    letter-spacing="-2"
+  >Smart</text>
+
+  <!-- 3. Subtitle / Tagline: "Next Generation Statistics" -->
+  <text 
+    x="48" 
+    y="272" 
+    font-family="Arial, 'Helvetica Neue', 'Segoe UI', sans-serif" 
+    font-size="23.5" 
+    font-weight="500" 
+    fill="#111827" 
+    letter-spacing="0.5"
+  >Next Generation Statistics</text>
+
+  <!-- 4. Number "4" with 3D Gold/Amber Shadow Effect -->
+  <g transform="translate(425, 418)" filter="url(#shadow4)">
+    <text 
+      x="0" 
+      y="0" 
+      font-family="Arial, 'Helvetica Neue', 'Segoe UI', sans-serif" 
+      font-size="145" 
+      font-weight="700" 
+      fill="#d97706" 
+      stroke="#b45309"
+      stroke-width="1.5"
+      letter-spacing="-1"
+    >4</text>
+  </g>
+
+  <!-- 5. Network Arrow Paths (Black Bracket Branching to P, L, S) -->
+  <g stroke="#000000" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Middle line -->
+    <path d="M 555 228 L 595 228" />
+
+    <!-- Top branching branch -->
+    <path d="M 555 228 L 555 125 Q 555 90 595 90" />
+
+    <!-- Bottom branching branch -->
+    <path d="M 555 228 L 555 330 Q 555 366 595 366" />
+  </g>
+
+  <!-- Solid Arrowheads (Black) -->
+  <polygon points="585,78 605,90 585,102" fill="#000000" />
+  <polygon points="585,216 605,228 585,240" fill="#000000" />
+  <polygon points="585,354 605,366 585,378" fill="#000000" />
+
+  <!-- 6. Latent Construct Nodes (Blue Circles for P, L, S) -->
+  <!-- Top Node: 'P' -->
+  <g transform="translate(675, 90)">
+    <circle cx="0" cy="0" r="54" fill="#0066f5" />
+    <text 
+      x="0" 
+      y="24" 
+      text-anchor="middle" 
+      font-family="Arial, 'Helvetica Neue', 'Segoe UI', sans-serif" 
+      font-size="78" 
+      font-weight="700" 
+      fill="#ffffff"
+    >P</text>
+  </g>
+
+  <!-- Middle Node: 'L' -->
+  <g transform="translate(675, 228)">
+    <circle cx="0" cy="0" r="54" fill="#0066f5" />
+    <text 
+      x="0" 
+      y="24" 
+      text-anchor="middle" 
+      font-family="Arial, 'Helvetica Neue', 'Segoe UI', sans-serif" 
+      font-size="78" 
+      font-weight="700" 
+      fill="#ffffff"
+    >L</text>
+  </g>
+
+  <!-- Bottom Node: 'S' -->
+  <g transform="translate(675, 366)">
+    <circle cx="0" cy="0" r="54" fill="#0066f5" />
+    <text 
+      x="0" 
+      y="24" 
+      text-anchor="middle" 
+      font-family="Arial, 'Helvetica Neue', 'Segoe UI', sans-serif" 
+      font-size="78" 
+      font-weight="700" 
+      fill="#ffffff"
+    >S</text>
+  </g>
+</svg>

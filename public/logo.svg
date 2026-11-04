@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%">
+  <defs>
+    <!-- Vibrant Electric Blue Gradient (Replacing the green gradient) -->
+    <linearGradient id="vpBlueGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="30%" stop-color="#60a5fa" />
+      <stop offset="65%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <!-- Deep Blue Fold / Ribbon Gradient for the 3D checkmark overlap -->
+    <linearGradient id="vpFoldGrad" x1="20%" y1="80%" x2="90%" y2="20%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+
+    <!-- Dark shadow gradient for ribbon crease -->
+    <linearGradient id="vpCreaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1736" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow for Ribbon overlap -->
+    <filter id="ribbonShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-8" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background: Obsidian Black Squircle with rounded corners -->
+  <rect width="1024" height="1024" rx="230" fill="#090d16" />
+  <!-- Subtle 1px crisp hairline border -->
+  <rect width="1016" height="1016" x="4" y="4" rx="226" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4" />
+
+  <!-- GLYPH GROUP -->
+  <g id="vp-symbol">
+    <!-- P Letter -->
+    <path d="
+      M 472 195
+      L 715 195
+      C 820 195 895 255 895 365
+      C 895 475 820 535 715 535
+      L 600 535
+      L 600 660
+      L 472 734
+      Z
+      M 600 315
+      L 695 315
+      C 745 315 772 335 772 365
+      C 772 395 745 415 695 415
+      L 600 415
+      Z
+    " fill="url(#vpBlueGrad)" />
+
+    <!-- V Chevron Left Arm -->
+    <path d="
+      M 448 195
+      L 245 428
+      C 220 457 205 488 205 528
+      C 205 568 220 599 245 628
+      L 452 865
+      L 548 768
+      L 348 528
+      L 448 408
+      Z
+    " fill="url(#vpBlueGrad)" />
+
+    <!-- Bottom Checkmark / Ribbon Overlap (Darker blue with 3D shadow) -->
+    <path d="
+      M 452 865
+      L 512 935
+      C 532 958 565 968 600 968
+      C 635 968 668 955 690 928
+      L 805 765
+      L 690 680
+      L 600 798
+      L 548 768
+      Z
+    " fill="url(#vpFoldGrad)" filter="url(#ribbonShadow)" />
+
+    <!-- Subtle Crease Shadow for 3D realism -->
+    <polygon points="548,768 600,798 565,845 520,800" fill="url(#vpCreaseGrad)" opacity="0.6" />
+  </g>
+</svg>
