@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Search, Filter, Sparkles, AppWindow, MessageCircle, ArrowUpRight, Layers } from "lucide-react";
+import { Search, Filter, Sparkles, AppWindow, MessageCircle, ArrowUpRight, Layers, Bot, ExternalLink } from "lucide-react";
 import { Product } from "@/types";
 import ProductCard from "./ProductCard";
 import CheckoutModal from "./CheckoutModal";
@@ -183,6 +183,51 @@ export default function ProductGrid({ products }: ProductGridProps) {
               </a>
               <span className="block text-center lg:text-right text-[10px] text-slate-400 mt-2">
                 Respon Cepat (0851-3323-9079)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Banner: Cross-Promotion ViaPremium (Akun AI & Aplikasi Premium) */}
+        <div className="mt-6 overflow-hidden rounded-2xl border border-purple-500/30 bg-gradient-to-br from-surface-100 via-surface-100 to-purple-950/25 p-6 sm:p-8 shadow-card">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs font-semibold text-purple-400">
+                <Bot className="h-3.5 w-3.5" />
+                <span>ViaPremium Partner Store</span>
+              </div>
+
+              <h3 className="text-lg sm:text-2xl font-extrabold text-white leading-snug">
+                Ingin Beli Aplikasi &amp; Akun Premium Seperti Gemini Pro, ChatGPT, dan Lainnya?
+              </h3>
+
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Untuk kebutuhan langganan akun premium resmi seperti <strong className="text-white">Gemini Pro / Advanced</strong>, <strong className="text-white">ChatGPT Plus</strong>, <strong className="text-white">Canva Pro</strong>, <strong className="text-white">Turnitin No Repo</strong>, serta layanan streaming &amp; produktivitas lainnya, Anda dapat memesan langsung melalui platform resmi partner kami di <strong className="text-purple-300">ViaPremium</strong>.
+              </p>
+
+              {/* Tag Chips */}
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-semibold text-slate-300">
+                <span className="rounded-lg border border-surface-200 bg-surface-50 px-2.5 py-1">Gemini Pro</span>
+                <span className="rounded-lg border border-surface-200 bg-surface-50 px-2.5 py-1">ChatGPT Plus</span>
+                <span className="rounded-lg border border-surface-200 bg-surface-50 px-2.5 py-1">Canva Pro</span>
+                <span className="rounded-lg border border-surface-200 bg-surface-50 px-2.5 py-1">Turnitin</span>
+                <span className="rounded-lg border border-purple-500/30 bg-purple-500/10 px-2.5 py-1 text-purple-300">+ Dan Banyak Lainnya</span>
+              </div>
+            </div>
+
+            {/* Right Action Button */}
+            <div className="shrink-0 w-full lg:w-auto">
+              <a
+                href="https://viapremium.my-studio.my.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-purple-600/30 transition-all hover:bg-purple-500 hover:shadow-purple-500/40 active:scale-95"
+              >
+                <span>Akses ViaPremium</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+              <span className="block text-center lg:text-right text-[10px] text-slate-400 mt-2 font-mono">
+                viapremium.my-studio.my.id
               </span>
             </div>
           </div>

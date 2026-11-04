@@ -68,7 +68,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex items-center gap-6 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-slate-400">
             <a href="#katalog" className="hover:text-white transition-colors">
               Katalog
             </a>
@@ -77,6 +77,15 @@ export default function Footer() {
             </a>
             <a href="#faq" className="hover:text-white transition-colors">
               FAQ
+            </a>
+            <a
+              href="https://viapremium.my-studio.my.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 font-semibold transition-colors"
+            >
+              <span>ViaPremium (Akun AI &amp; Premium)</span>
+              <span>↗</span>
             </a>
           </div>
         </div>

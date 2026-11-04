@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { QrCode, Menu, X, Lock } from "lucide-react";
+import { QrCode, Menu, X, Lock, ExternalLink } from "lucide-react";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -54,6 +54,16 @@ export default function Navbar() {
             className="text-xs font-semibold text-slate-300 hover:text-white transition-colors"
           >
             Ketentuan & FAQ
+          </a>
+          <a
+            href="https://viapremium.my-studio.my.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-300 hover:bg-purple-500/20 hover:text-white transition-all shadow-sm shadow-purple-500/10"
+            title="Beli akun AI & Aplikasi Premium di ViaPremium"
+          >
+            <span>Akun AI &amp; Premium</span>
+            <ExternalLink className="h-3 w-3" />
           </a>
         </nav>
 
@@ -108,6 +118,22 @@ export default function Navbar() {
             >
               <span>Ketentuan & FAQ</span>
               <span className="text-[10px] text-slate-500 font-mono">INFO</span>
+            </a>
+
+            <div className="my-1 border-t border-surface-200/60" />
+
+            {/* Cross-Link to ViaPremium in Mobile Drawer */}
+            <a
+              href="https://viapremium.my-studio.my.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="flex items-center justify-between rounded-xl border border-purple-500/30 bg-purple-950/20 p-3 text-xs font-semibold text-purple-200 hover:bg-purple-900/30 transition-colors"
+            >
+              <div className="flex items-center gap-2">
+                <span>Beli Akun AI &amp; Premium (ViaPremium)</span>
+              </div>
+              <span className="text-[10px] text-purple-400 font-mono">AKSES ↗</span>
             </a>
           </nav>
         </div>
