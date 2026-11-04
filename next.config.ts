@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false, // Security: Remove X-Powered-By header
   serverExternalPackages: ["@googleapis/drive", "resend"],
