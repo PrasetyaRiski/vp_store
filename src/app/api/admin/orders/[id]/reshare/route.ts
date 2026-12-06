@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminClient, DEMO_PRODUCTS } from "@/lib/supabase";
+import { getAdminClient, isSupabaseConfigured, DEMO_PRODUCTS } from "@/lib/supabase";
 import { grantGoogleDriveAccess } from "@/lib/google-drive";
 import { sendOrderConfirmationEmail } from "@/lib/email";
 import { verifyAdminSession } from "@/lib/admin-auth";
@@ -17,11 +17,11 @@ export async function POST(
 
   try {
     const { id } = await params;
-    const supabase = getAdminClient();
-
     // 1. Fetch Order details (Try Supabase first, fallback to local store)
     let order: any = null;
+    if (isSupabaseConfigured()) {
     try {
+      const supabase = getAdminClient();
       const { data: dbOrder, error } = await supabase
         .from("orders")
         .select("*, products (*)")
@@ -32,6 +32,7 @@ export async function POST(
         order = dbOrder;
       }
     } catch (_) {}
+    }
 
     if (!order) {
       order = await getLocalOrderById(id);
@@ -75,12 +76,15 @@ export async function POST(
     });
 
     if (driveResult.success) {
+      if (isSupabaseConfigured()) {
       try {
+        const supabase = getAdminClient();
         await supabase
           .from("orders")
           .update({ drive_access_granted: true, status: "PAID" })
           .eq("id", order.id);
       } catch (_) {}
+      }
 
       // Always update local store
       await updateLocalOrder(order.id, {

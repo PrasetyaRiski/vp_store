@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminClient, DEMO_PRODUCTS } from "@/lib/supabase";
+import { getAdminClient, isSupabaseConfigured, DEMO_PRODUCTS } from "@/lib/supabase";
 import { getLocalOrderById } from "@/lib/orders-store";
 import { getProductById } from "@/lib/products-store";
 
@@ -17,11 +17,11 @@ export async function GET(
       );
     }
 
-    const supabase = getAdminClient();
-
     // 1. Query order from Supabase
     let order: any = null;
+    if (isSupabaseConfigured()) {
     try {
+      const supabase = getAdminClient();
       const { data: dbOrder, error } = await supabase
         .from("orders")
         .select("*, products (*)")
@@ -32,6 +32,7 @@ export async function GET(
         order = dbOrder;
       }
     } catch (_) {}
+    }
 
     // 2. Fallback to Local Orders Store
     if (!order) {

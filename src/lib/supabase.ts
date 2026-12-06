@@ -5,6 +5,12 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-anon-key";
 const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
+export function isSupabaseConfigured(): boolean {
+  if (process.env.DISABLE_SUPABASE === "true") return false;
+  if (!supabaseUrl || supabaseUrl.includes("placeholder-url")) return false;
+  return Boolean(supabaseServiceRoleKey && supabaseServiceRoleKey !== supabaseAnonKey);
+}
+
 // Public client for client-side or anonymous reads
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 

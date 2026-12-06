@@ -1,12 +1,18 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminClient, DEMO_PRODUCTS } from "@/lib/supabase";
+import { getAdminClient, isSupabaseConfigured } from "@/lib/supabase";
 import { getProductById } from "@/lib/products-store";
-import { createLocalOrder, updateLocalOrder } from "@/lib/orders-store";
-import { createMayarPaymentLink } from "@/lib/mayar";
+import { createLocalOrder } from "@/lib/orders-store";
 import { validateEmail } from "@/lib/utils";
-import { grantGoogleDriveAccess } from "@/lib/google-drive";
-import { sendOrderConfirmationEmail } from "@/lib/email";
-import { Product } from "@/types";
+
+function generateQrisInvoiceId(): string {
+  const now = new Date();
+  const yy = String(now.getUTCFullYear()).slice(-2);
+  const mm = String(now.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(now.getUTCDate()).padStart(2, "0");
+  const suffix = crypto.randomBytes(3).toString("hex").toUpperCase();
+  return `QRIS-${yy}${mm}${dd}-${suffix}`;
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -29,9 +35,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const supabase = getAdminClient();
-
-    // 1. Fetch Product from products store (Supabase or local store)
+    // 1. Fetch Product from products store
     const product = await getProductById(productId);
 
     if (!product || !product.is_active) {
@@ -41,41 +45,42 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Prepare Order Details
-    const initialInvoiceId = `temp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-    const origin = req.headers.get("origin") || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const normalizedEmail = email.trim().toLowerCase();
+    const invoiceId = generateQrisInvoiceId();
 
-    // 3. Create initial order record (Hybrid: Supabase with Local Store Fallback)
+    // 2. Persist order (Supabase only when explicitly configured; local JSON store is primary)
     let orderId = "";
-    try {
-      const { data: orderData, error: orderError } = await supabase
-        .from("orders")
-        .insert({
-          mayar_invoice_id: initialInvoiceId,
-          product_id: product.id,
-          buyer_email: email.trim().toLowerCase(),
-          amount: product.price,
-          status: "PENDING",
-          drive_access_granted: false,
-        })
-        .select("id")
-        .single();
+    if (isSupabaseConfigured()) {
+      try {
+        const supabase = getAdminClient();
+        const { data: orderData, error: orderError } = await supabase
+          .from("orders")
+          .insert({
+            mayar_invoice_id: invoiceId,
+            product_id: product.id,
+            buyer_email: normalizedEmail,
+            amount: product.price,
+            status: "PENDING",
+            drive_access_granted: false,
+          })
+          .select("id")
+          .single();
 
-      if (!orderError && orderData) {
-        orderId = orderData.id;
-      } else if (orderError) {
-        console.warn("[Checkout API] Supabase order insert notice (using local order fallback):", orderError.message);
+        if (!orderError && orderData) {
+          orderId = orderData.id;
+        } else if (orderError) {
+          console.warn("[Checkout API] Supabase order insert notice:", orderError.message);
+        }
+      } catch (err) {
+        console.warn("[Checkout API] Supabase order insert exception:", err);
       }
-    } catch (err) {
-      console.warn("[Checkout API] Supabase order insert exception:", err);
     }
 
-    // Always persist to local orders store (serves as primary backup & local product authority)
     const localOrder = await createLocalOrder({
       id: orderId || undefined,
-      mayar_invoice_id: initialInvoiceId,
+      mayar_invoice_id: invoiceId,
       product_id: product.id,
-      buyer_email: email.trim().toLowerCase(),
+      buyer_email: normalizedEmail,
       amount: product.price,
       status: "PENDING",
       drive_access_granted: false,
@@ -85,53 +90,13 @@ export async function POST(req: NextRequest) {
       orderId = localOrder.id;
     }
 
-    // 4. Request Mayar Payment Link
-    const redirectUrl = `${origin}/success?order_id=${orderId}`;
-    const mayarRes = await createMayarPaymentLink({
-      amount: product.price,
-      customerEmail: email.trim().toLowerCase(),
-      customerName: email.split("@")[0],
-      description: `Pembelian Software VPstore: ${product.title}`,
-      redirectUrl: redirectUrl,
-      metadata: {
-        orderId,
-        productId: product.id,
-        buyerEmail: email.trim().toLowerCase(),
-      },
-    });
-
-    if (!mayarRes.success || !mayarRes.data) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: mayarRes.error || "Gagal membuat invoice tagihan di Mayar.",
-        },
-        { status: 502 }
-      );
-    }
-
-    const { id: actualInvoiceId, link: paymentUrl } = mayarRes.data;
-
-    // 5. Update Order with actual Mayar invoice ID (in Supabase and Local Store)
-    try {
-      await supabase
-        .from("orders")
-        .update({ mayar_invoice_id: actualInvoiceId })
-        .eq("id", orderId);
-    } catch (err) {
-      console.warn("[Checkout API] Supabase order update warning:", err);
-    }
-
-    // Always sync invoice ID to local orders store
-    await updateLocalOrder(orderId, { mayar_invoice_id: actualInvoiceId });
-
     return NextResponse.json({
       success: true,
       orderId,
-      invoiceId: actualInvoiceId,
-      paymentUrl,
+      invoiceId,
+      paymentMethod: "QRIS_MANUAL",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Checkout API] Unexpected error:", error);
     return NextResponse.json(
       { success: false, error: "Terjadi kesalahan internal server." },

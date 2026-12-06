@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import { Order, OrderStatus } from "@/types";
-import { getAdminClient } from "./supabase";
+import { getAdminClient, isSupabaseConfigured } from "./supabase";
 import { getAllProducts } from "./products-store";
 
 const ORDERS_FILE_PATH = path.join(process.cwd(), "data", "orders.json");
@@ -170,6 +170,7 @@ export async function getUnifiedOrders(): Promise<Order[]> {
   const orderMap = new Map<string, Order>();
 
   // 1. Fetch from Supabase
+  if (isSupabaseConfigured()) {
   try {
     const supabase = getAdminClient();
     const { data: dbOrders, error } = await supabase
@@ -190,6 +191,7 @@ export async function getUnifiedOrders(): Promise<Order[]> {
     }
   } catch (err) {
     console.warn("[OrdersStore] Supabase fetch notice:", err);
+  }
   }
 
   // 2. Overlay / Merge local orders (Local orders guarantee inclusion)

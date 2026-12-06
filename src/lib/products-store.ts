@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import { Product } from "@/types";
-import { getAdminClient, DEMO_PRODUCTS } from "./supabase";
+import { getAdminClient, isSupabaseConfigured, DEMO_PRODUCTS } from "./supabase";
 
 const DATA_FILE_PATH = path.join(process.cwd(), "data", "products.json");
 const DELETED_FILE_PATH = path.join(process.cwd(), "data", "deleted_ids.json");
@@ -71,8 +71,6 @@ export async function saveLocalProducts(products: Product[]): Promise<void> {
 export async function getAllProducts(onlyActive = false): Promise<Product[]> {
   const localProducts = await getLocalProducts();
   const deletedIds = await getDeletedIds();
-  const supabase = getAdminClient();
-
   // Map local products for quick lookup and local authority
   const localMap = new Map<string, Product>();
   for (const lp of localProducts) {
@@ -84,7 +82,9 @@ export async function getAllProducts(onlyActive = false): Promise<Product[]> {
   const resultProducts: Product[] = [];
   const processedIds = new Set<string>();
 
+  if (isSupabaseConfigured()) {
   try {
+    const supabase = getAdminClient();
     const { data: dbProducts, error } = await supabase
       .from("products")
       .select("*")
@@ -115,6 +115,7 @@ export async function getAllProducts(onlyActive = false): Promise<Product[]> {
     }
   } catch (err) {
     console.warn("[ProductsStore] Supabase query notice:", err);
+  }
   }
 
   // Include any local products that are not in DB or if DB was offline/empty
@@ -176,6 +177,7 @@ export async function createProduct(input: {
   await saveLocalProducts(updatedProducts);
 
   // 2. Sync to Supabase in background
+  if (isSupabaseConfigured()) {
   const supabase = getAdminClient();
   try {
     const { error: insertError } = await supabase.from("products").insert({
@@ -210,6 +212,7 @@ export async function createProduct(input: {
   } catch (err: any) {
     console.warn("[ProductsStore] Supabase sync exception:", err.message);
   }
+  }
 
   return newProduct;
 }
@@ -241,6 +244,7 @@ export async function updateProduct(
   await saveLocalProducts(currentProducts);
 
   // Sync to Supabase
+  if (isSupabaseConfigured()) {
   const supabase = getAdminClient();
   try {
     const payload: Record<string, any> = { ...updates };
@@ -253,6 +257,7 @@ export async function updateProduct(
     }
   } catch (err: any) {
     console.warn("[ProductsStore] Supabase update notice:", err.message);
+  }
   }
 
   return updatedProduct;
@@ -279,6 +284,7 @@ export async function deleteProduct(id: string, permanent = false): Promise<bool
   await saveLocalProducts(nextProducts);
 
   // Sync to Supabase
+  if (isSupabaseConfigured()) {
   const supabase = getAdminClient();
   try {
     if (permanent) {
@@ -288,6 +294,7 @@ export async function deleteProduct(id: string, permanent = false): Promise<bool
     }
   } catch (err: any) {
     console.warn("[ProductsStore] Supabase delete notice:", err.message);
+  }
   }
 
   return true;

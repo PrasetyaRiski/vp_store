@@ -71,6 +71,10 @@ export default function CheckoutModal({ product, isOpen, onClose }: CheckoutModa
       const data = await response.json();
 
       if (!response.ok || !data.success) {
+        if (response.status >= 400 && response.status < 500) {
+          setErrorMessage(data.error || "Data pesanan tidak valid.");
+          return;
+        }
         throw new Error(data.error || "Gagal mempersiapkan tagihan pesanan.");
       }
 
@@ -326,10 +330,10 @@ Berikut saya lampirkan bukti transfernya. Mohon bantuannya untuk kirim akses Goo
 
               {/* QRIS Code Image Container */}
               <div className="flex flex-col items-center justify-center rounded-2xl border border-surface-200 bg-white p-3.5 sm:p-4 shadow-xl">
-                <div className="relative aspect-[1200/1316] w-full max-w-[290px] overflow-hidden rounded-xl">
+                <div className="relative aspect-[1129/1600] w-full max-w-[290px] overflow-hidden rounded-xl">
                   <Image
-                    src="/qris.png?v=20261104"
-                    alt="QRIS Standar Pembayaran Nasional - VIAPREMIUM"
+                    src="/qris-bayarsini.jpg?v=20261206"
+                    alt="QRIS Standar Pembayaran Nasional - BAYARSINI, DIGITAL & KREATIF"
                     fill
                     sizes="(max-width: 768px) 290px, 290px"
                     className="object-contain"
@@ -340,7 +344,7 @@ Berikut saya lampirkan bukti transfernya. Mohon bantuannya untuk kirim akses Goo
 
                 <div className="mt-2 text-center">
                   <p className="text-[11px] font-bold text-slate-800">
-                    Merchant: VIAPREMIUM
+                    Merchant: BAYARSINI, DIGITAL & KREATIF
                   </p>
                   <p className="text-[10px] font-mono text-slate-500">
                     NMID: ID1026618141687
@@ -348,8 +352,8 @@ Berikut saya lampirkan bukti transfernya. Mohon bantuannya untuk kirim akses Goo
                 </div>
 
                 <a
-                  href="/qris.png?v=20261104"
-                  download="QRIS-VIAPREMIUM-VPstore.png"
+                  href="/qris-bayarsini.jpg?v=20261206"
+                  download="QRIS-BAYARSINI-VPstore.jpg"
                   className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-200 transition-colors"
                 >
                   <Download className="h-3.5 w-3.5" />

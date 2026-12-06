@@ -1242,7 +1242,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Pembeli melakukan scan QRIS GoPay Merchant dan mengonfirmasi bukti bayar ke nomor WhatsApp admin. Tombol <strong>Reshare & Email</strong> siap memproses pengiriman akses Google Drive.
+                Pembeli melakukan scan QRIS GoPay Merchant (BAYARSINI, DIGITAL & KREATIF &bull; NMID: ID1026618141687) dan mengonfirmasi bukti bayar ke nomor WhatsApp admin. Tombol <strong>Reshare & Email</strong> siap memproses pengiriman akses Google Drive.
               </p>
               <div className="rounded-lg bg-surface-50 p-2.5 text-[11px] font-mono text-slate-300 border border-surface-200">
                 WhatsApp Admin: 085133239079

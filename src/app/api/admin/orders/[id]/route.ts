@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminSession } from "@/lib/admin-auth";
 import { deleteLocalOrder } from "@/lib/orders-store";
-import { getAdminClient } from "@/lib/supabase";
+import { getAdminClient, isSupabaseConfigured } from "@/lib/supabase";
 
 export async function DELETE(
   req: NextRequest,
@@ -26,11 +26,13 @@ export async function DELETE(
     await deleteLocalOrder(id);
 
     // 2. Try deleting from Supabase
+    if (isSupabaseConfigured()) {
     try {
       const supabase = getAdminClient();
       await supabase.from("orders").delete().eq("id", id);
     } catch (dbErr) {
       console.warn("[Admin Order DELETE] Supabase delete notice:", dbErr);
+    }
     }
 
     return NextResponse.json({
